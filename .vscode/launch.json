@@ -1,0 +1,85 @@
+{
+    // 使用 IntelliSense 了解相关属性。 
+    // 悬停以查看现有属性的描述。
+    // 欲了解更多信息，请访问: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "测试",
+            "request": "launch",
+            "mainClass": "测试",
+            "projectName": ""
+        },
+        {
+            "type": "java",
+            "name": "超级计算器",
+            "request": "launch",
+            "mainClass": "学.测试.超级计算器",
+            "projectName": ""
+        },
+        {
+            "type": "java",
+            "name": "超级计算器",
+            "request": "launch",
+            "mainClass": "超级计算器",
+            "projectName": "java_5acd41e2"
+        },
+        {
+            "type": "java",
+            "name": "超级计算器",
+            "request": "launch",
+            "mainClass": "学.测试.超级计算器",
+            "projectName": "java_5acd41e2"
+        },
+        {
+            "type": "java",
+            "name": "ScannerDemo",
+            "request": "launch",
+            "mainClass": "ScannerDemo",
+            "projectName": "java_5acd41e2"
+        },
+        {
+            "type": "java",
+            "name": "App",
+            "request": "launch",
+            "mainClass": "com.gui/com.gui.App",
+            "projectName": "gui"
+        },
+        {
+            "type": "java",
+            "name": "用包",
+            "request": "launch",
+            "mainClass": "学.包.存放包的文件夹.用包.用包",
+            "projectName": "java_5acd41e2"
+        },
+        {
+            "type": "java",
+            "name": "用包",
+            "request": "launch",
+            "mainClass": "aaa.用包",
+            "projectName": "java_5acd41e2"
+        },
+        {
+            "type": "java",
+            "name": "用包",
+            "request": "launch",
+            "mainClass": "学.用包",
+            "projectName": "java_5acd41e2"
+        },
+        {
+            "type": "java",
+            "name": "使用别的包",
+            "request": "launch",
+            "mainClass": "aaa.使用别的包",
+            "projectName": "java_5acd41e2"
+        },
+        {
+            "type": "java",
+            "name": "使用别的包",
+            "request": "launch",
+            "mainClass": "受保护演示.使用别的包",
+            "projectName": "java_5acd41e2"
+        }
+    ]
+}

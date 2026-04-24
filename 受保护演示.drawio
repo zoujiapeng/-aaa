@@ -1,0 +1,375 @@
+<mxfile host="65bd71144e">
+    <diagram id="protected-design-flow" name="受保护演示设计关系流程图">
+        <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                
+                <!-- 标题 -->
+                <mxCell id="title" value="受保护演示 - Java类设计关系流程图（继承 → 实现 → 依赖 → 内部类）" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1" vertex="1" parent="1">
+                    <mxGeometry x="350" y="20" width="800" height="40" as="geometry"/>
+                </mxCell>
+
+                <!-- ==================== 第一层：顶层抽象 ==================== -->
+                
+                <!-- 生物（抽象类） -->
+                <mxCell id="organism" value="&lt;b&gt;&lt;i&gt;生物&lt;/i&gt;&lt;/b&gt;&#xa;（抽象类）&#xa;───────────&#xa;- id: String&#xa;- 创建时间: Date&#xa;───────────&#xa;+ 获取Id(): String&#xa;+ 获取创建时间(): Date&#xa;&lt;i&gt;+ 生存(): void&lt;/i&gt;&#xa;# 繁殖(): void" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;fontSize=11;" vertex="1" parent="1">
+                    <mxGeometry x="60" y="100" width="200" height="150" as="geometry"/>
+                </mxCell>
+
+                <!-- 动物（抽象类）继承生物 -->
+                <mxCell id="animal" value="&lt;b&gt;&lt;i&gt;动物&lt;/i&gt;&lt;/b&gt;&#xa;（抽象类）&#xa;───────────&#xa;- 名称: String&#xa;- 年龄: int&#xa;# 体重: double&#xa;───────────&#xa;+ 获取名称(): String&#xa;+ 获取年龄(): int&#xa;&lt;i&gt;+ 进食(): void&lt;/i&gt;&#xa;+ 移动(): void&#xa;# 睡觉(): void" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;fontSize=11;" vertex="1" parent="1">
+                    <mxGeometry x="350" y="100" width="200" height="170" as="geometry"/>
+                </mxCell>
+
+                <!-- 继承箭头：动物 → 生物 -->
+                <mxCell id="extend1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;startArrow=open;startFill=0;" edge="1" parent="1" source="animal" target="organism">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="260" y="185" as="sourcePoint"/>
+                        <mxPoint x="160" y="250" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="extendLabel1" value="继承" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=11;" vertex="1" parent="1">
+                    <mxGeometry x="280" y="160" width="40" height="20" as="geometry"/>
+                </mxCell>
+
+                <!-- ==================== 第二层：接口 ==================== -->
+                
+                <!-- 飞行能力接口 -->
+                <mxCell id="flyable" value="&lt;&lt;接口&gt;&gt;&#xa;&lt;b&gt;飞行能力&lt;/b&gt;&#xa;───────────&#xa;+ 飞行(): void" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=center;fontSize=11;" vertex="1" parent="1">
+                    <mxGeometry x="620" y="80" width="140" height="70" as="geometry"/>
+                </mxCell>
+
+                <!-- 游泳能力接口 -->
+                <mxCell id="swimmable" value="&lt;&lt;接口&gt;&gt;&#xa;&lt;b&gt;游泳能力&lt;/b&gt;&#xa;───────────&#xa;+ 游泳(): void" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=center;fontSize=11;" vertex="1" parent="1">
+                    <mxGeometry x="620" y="180" width="140" height="70" as="geometry"/>
+                </mxCell>
+
+                <!-- 爬树能力接口 -->
+                <mxCell id="climbable" value="&lt;&lt;接口&gt;&gt;&#xa;&lt;b&gt;爬树能力&lt;/b&gt;&#xa;───────────&#xa;+ 爬树(): void" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=center;fontSize=11;" vertex="1" parent="1">
+                    <mxGeometry x="620" y="280" width="140" height="70" as="geometry"/>
+                </mxCell>
+
+                <!-- ==================== 第三层：中间抽象类 ==================== -->
+                
+                <!-- 鸟类（具体类）继承动物 + 实现飞行 -->
+                <mxCell id="bird" value="&lt;b&gt;鸟类&lt;/b&gt;&#xa;（具体类）&#xa;───────────&#xa;- 羽毛颜色: String&#xa;───────────&#xa;+ 进食(): void（重写）&#xa;+ 生存(): void（重写）&#xa;+ 飞行(): void（实现）&#xa;+ 筑巢(): void" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;fontSize=11;" vertex="1" parent="1">
+                    <mxGeometry x="60" y="330" width="200" height="150" as="geometry"/>
+                </mxCell>
+
+                <!-- 继承：鸟类 → 动物 -->
+                <mxCell id="extend2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;startArrow=open;startFill=0;" edge="1" parent="1" source="bird" target="animal">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="160" y="330" as="sourcePoint"/>
+                        <mxPoint x="450" y="270" as="targetPoint"/>
+                        <Array as="points">
+                            <mxPoint x="160" y="300"/>
+                            <mxPoint x="450" y="300"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="extendLabel2" value="继承" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=11;" vertex="1" parent="1">
+                    <mxGeometry x="280" y="290" width="40" height="20" as="geometry"/>
+                </mxCell>
+
+                <!-- 实现：鸟类 → 飞行能力 -->
+                <mxCell id="impl1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;startArrow=open;startFill=0;dashed=1;" edge="1" parent="1" source="bird" target="flyable">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="260" y="380" as="sourcePoint"/>
+                        <mxPoint x="620" y="115" as="targetPoint"/>
+                        <Array as="points">
+                            <mxPoint x="540" y="380"/>
+                            <mxPoint x="540" y="115"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="implLabel1" value="实现" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=11;" vertex="1" parent="1">
+                    <mxGeometry x="540" y="240" width="40" height="20" as="geometry"/>
+                </mxCell>
+
+                <!-- 哺乳动物（抽象类）继承动物 -->
+                <mxCell id="mammal" value="&lt;b&gt;&lt;i&gt;哺乳动物&lt;/i&gt;&lt;/b&gt;&#xa;（抽象类）&#xa;───────────&#xa;- 毛色: String&#xa;───────────&#xa;+ 进食(): void（重写）&#xa;&lt;i&gt;+ 哺乳(): void&lt;/i&gt;&#xa;# 胎生(): void（受保护）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;fontSize=11;" vertex="1" parent="1">
+                    <mxGeometry x="350" y="330" width="200" height="140" as="geometry"/>
+                </mxCell>
+
+                <!-- 继承：哺乳动物 → 动物 -->
+                <mxCell id="extend3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;startArrow=open;startFill=0;" edge="1" parent="1" source="mammal" target="animal">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="450" y="330" as="sourcePoint"/>
+                        <mxPoint x="450" y="270" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="extendLabel3" value="继承" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=11;" vertex="1" parent="1">
+                    <mxGeometry x="470" y="300" width="40" height="20" as="geometry"/>
+                </mxCell>
+
+                <!-- ==================== 第四层：具体实现类 ==================== -->
+                
+                <!-- 猴子类 继承哺乳动物 + 实现爬树 -->
+                <mxCell id="monkey" value="&lt;b&gt;猴子&lt;/b&gt;&#xa;（具体类）&#xa;───────────&#xa;- 技能: String&#xa;- 尾巴长度: int&#xa;───────────&#xa;+ 生存(): void（重写）&#xa;+ 哺乳(): void（实现）&#xa;+ 爬树(): void（实现）&#xa;+ 使用工具(): void&#xa;+ 演示受保护(): void" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;fontSize=11;" vertex="1" parent="1">
+                    <mxGeometry x="60" y="560" width="220" height="170" as="geometry"/>
+                </mxCell>
+
+                <!-- 继承：猴子 → 哺乳动物 -->
+                <mxCell id="extend4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;startArrow=open;startFill=0;" edge="1" parent="1" source="monkey" target="mammal">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="170" y="560" as="sourcePoint"/>
+                        <mxPoint x="450" y="470" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="extendLabel4" value="继承" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=11;" vertex="1" parent="1">
+                    <mxGeometry x="280" y="505" width="40" height="20" as="geometry"/>
+                </mxCell>
+
+                <!-- 实现：猴子 → 爬树能力 -->
+                <mxCell id="impl2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;startArrow=open;startFill=0;dashed=1;" edge="1" parent="1" source="monkey" target="climbable">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="280" y="640" as="sourcePoint"/>
+                        <mxPoint x="620" y="315" as="targetPoint"/>
+                        <Array as="points">
+                            <mxPoint x="540" y="640"/>
+                            <mxPoint x="540" y="315"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="implLabel2" value="实现" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=11;" vertex="1" parent="1">
+                    <mxGeometry x="540" y="470" width="40" height="20" as="geometry"/>
+                </mxCell>
+
+                <!-- 鸭子类 继承鸟类 + 实现游泳 -->
+                <mxCell id="duck" value="&lt;b&gt;鸭子&lt;/b&gt;&#xa;（具体类）&#xa;───────────&#xa;- 喙颜色: String&#xa;───────────&#xa;+ 生存(): void（重写）&#xa;+ 游泳(): void（实现）&#xa;+ 飞行(): void（重写）&#xa;+ 叫(): void" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;fontSize=11;" vertex="1" parent="1">
+                    <mxGeometry x="350" y="560" width="200" height="150" as="geometry"/>
+                </mxCell>
+
+                <!-- 继承：鸭子 → 鸟类 -->
+                <mxCell id="extend5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;startArrow=open;startFill=0;" edge="1" parent="1" source="duck" target="bird">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="450" y="560" as="sourcePoint"/>
+                        <mxPoint x="160" y="480" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="extendLabel5" value="继承" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=11;" vertex="1" parent="1">
+                    <mxGeometry x="280" y="515" width="40" height="20" as="geometry"/>
+                </mxCell>
+
+                <!-- 实现：鸭子 → 游泳能力 -->
+                <mxCell id="impl3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;startArrow=open;startFill=0;dashed=1;" edge="1" parent="1" source="duck" target="swimmable">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="550" y="620" as="sourcePoint"/>
+                        <mxPoint x="620" y="215" as="targetPoint"/>
+                        <Array as="points">
+                            <mxPoint x="580" y="620"/>
+                            <mxPoint x="580" y="215"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="implLabel3" value="实现" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=11;" vertex="1" parent="1">
+                    <mxGeometry x="600" y="410" width="40" height="20" as="geometry"/>
+                </mxCell>
+
+                <!-- 实现：鸭子 → 飞行能力（多重实现） -->
+                <mxCell id="impl4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;startArrow=open;startFill=0;dashed=1;" edge="1" parent="1" source="duck" target="flyable">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="550" y="590" as="sourcePoint"/>
+                        <mxPoint x="620" y="115" as="targetPoint"/>
+                        <Array as="points">
+                            <mxPoint x="600" y="590"/>
+                            <mxPoint x="600" y="115"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+
+                <!-- 蝙蝠类 继承哺乳动物 + 实现飞行 -->
+                <mxCell id="bat" value="&lt;b&gt;蝙蝠&lt;/b&gt;&#xa;（具体类）&#xa;───────────&#xa;- 翼展: double&#xa;───────────&#xa;+ 生存(): void（重写）&#xa;+ 哺乳(): void（实现）&#xa;+ 飞行(): void（实现）&#xa;+ 回声定位(): void" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;fontSize=11;" vertex="1" parent="1">
+                    <mxGeometry x="60" y="800" width="200" height="150" as="geometry"/>
+                </mxCell>
+
+                <!-- 继承：蝙蝠 → 哺乳动物 -->
+                <mxCell id="extend6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;startArrow=open;startFill=0;" edge="1" parent="1" source="bat" target="mammal">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="260" y="870" as="sourcePoint"/>
+                        <mxPoint x="450" y="470" as="targetPoint"/>
+                        <Array as="points">
+                            <mxPoint x="280" y="870"/>
+                            <mxPoint x="280" y="470"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="extendLabel6" value="继承" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=11;" vertex="1" parent="1">
+                    <mxGeometry x="310" y="660" width="40" height="20" as="geometry"/>
+                </mxCell>
+
+                <!-- 实现：蝙蝠 → 飞行能力 -->
+                <mxCell id="impl5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;startArrow=open;startFill=0;dashed=1;" edge="1" parent="1" source="bat" target="flyable">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="260" y="850" as="sourcePoint"/>
+                        <mxPoint x="620" y="115" as="targetPoint"/>
+                        <Array as="points">
+                            <mxPoint x="500" y="850"/>
+                            <mxPoint x="500" y="115"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+
+                <!-- ==================== 第五层：辅助类（枚举、注解、异常、泛型、内部类） ==================== -->
+                
+                <!-- 枚举：动物类型 -->
+                <mxCell id="enumType" value="&lt;&lt;枚举&gt;&gt;&#xa;&lt;b&gt;动物类型&lt;/b&gt;&#xa;───────────&#xa;哺乳类&#xa;鸟类&#xa;爬行类&#xa;两栖类&#xa;鱼类" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;align=center;fontSize=11;" vertex="1" parent="1">
+                    <mxGeometry x="860" y="80" width="120" height="130" as="geometry"/>
+                </mxCell>
+
+                <!-- 注解：动物信息 -->
+                <mxCell id="annotation" value="&lt;&lt;注解&gt;&gt;&#xa;&lt;b&gt;动物信息&lt;/b&gt;&#xa;───────────&#xa;种类(): String&#xa;数量(): int" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;align=center;fontSize=11;" vertex="1" parent="1">
+                    <mxGeometry x="860" y="250" width="120" height="100" as="geometry"/>
+                </mxCell>
+
+                <!-- 异常：动物异常 -->
+                <mxCell id="exception" value="&lt;b&gt;动物异常&lt;/b&gt;&#xa;（异常类）&#xa;───────────&#xa;- 错误码: int&#xa;───────────&#xa;+ 动物异常()&#xa;+ 获取错误码()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;align=left;fontSize=11;" vertex="1" parent="1">
+                    <mxGeometry x="860" y="400" width="140" height="120" as="geometry"/>
+                </mxCell>
+
+                <!-- 泛型类：笼子<T> -->
+                <mxCell id="cage" value="&lt;b&gt;笼子&lt;T&gt;&lt;/b&gt;&#xa;（泛型类）&#xa;───────────&#xa;- 动物: T&#xa;- 容量: int&#xa;───────────&#xa;+ 放入动物(T): void&#xa;+ 取出动物(): T" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;align=left;fontSize=11;" vertex="1" parent="1">
+                    <mxGeometry x="860" y="570" width="150" height="140" as="geometry"/>
+                </mxCell>
+
+                <!-- 内部类：大脑（属于猴子） -->
+                <mxCell id="innerBrain" value="&lt;b&gt;大脑&lt;/b&gt;&#xa;（内部类）&#xa;───────────&#xa;- 神经元数量: long&#xa;───────────&#xa;+ 思考(): void" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;align=left;fontSize=11;" vertex="1" parent="1">
+                    <mxGeometry x="860" y="760" width="150" height="110" as="geometry"/>
+                </mxCell>
+
+                <!-- 内部类关联：猴子 → 大脑 -->
+                <mxCell id="innerLink" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;dashed=1;" edge="1" parent="1" source="monkey" target="innerBrain">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="280" y="680" as="sourcePoint"/>
+                        <mxPoint x="860" y="815" as="targetPoint"/>
+                        <Array as="points">
+                            <mxPoint x="280" y="815"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="innerLabel" value="内部类" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=11;" vertex="1" parent="1">
+                    <mxGeometry x="540" y="805" width="50" height="20" as="geometry"/>
+                </mxCell>
+
+                <!-- 泛型实例化依赖：笼子 → 猴子 -->
+                <mxCell id="genericLink" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;dashed=1;" edge="1" parent="1" source="cage" target="monkey">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="860" y="640" as="sourcePoint"/>
+                        <mxPoint x="280" y="680" as="targetPoint"/>
+                        <Array as="points">
+                            <mxPoint x="820" y="640"/>
+                            <mxPoint x="820" y="680"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="genericLabel" value="笼子&lt;猴子&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=11;fontStyle=2" vertex="1" parent="1">
+                    <mxGeometry x="540" y="655" width="80" height="20" as="geometry"/>
+                </mxCell>
+
+                <!-- 异常抛出：猴子 → 动物异常 -->
+                <mxCell id="exceptionLink" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;dashed=1;" edge="1" parent="1" source="monkey" target="exception">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="280" y="600" as="sourcePoint"/>
+                        <mxPoint x="860" y="460" as="targetPoint"/>
+                        <Array as="points">
+                            <mxPoint x="300" y="460"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="exceptionLabel" value="throws" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=11;" vertex="1" parent="1">
+                    <mxGeometry x="540" y="455" width="50" height="20" as="geometry"/>
+                </mxCell>
+
+                <!-- 注解使用：动物信息 → 主程序（简化） -->
+                <mxCell id="annotationLink" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;dashed=1;" edge="1" parent="1" source="annotation" target="monkey">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="860" y="300" as="sourcePoint"/>
+                        <mxPoint x="280" y="680" as="targetPoint"/>
+                        <Array as="points">
+                            <mxPoint x="840" y="300"/>
+                            <mxPoint x="840" y="680"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="annotationLabel" value="注解标记" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=11;" vertex="1" parent="1">
+                    <mxGeometry x="540" y="490" width="60" height="20" as="geometry"/>
+                </mxCell>
+
+                <!-- 枚举使用：动物类型 → 哺乳动物 -->
+                <mxCell id="enumLink" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;dashed=1;" edge="1" parent="1" source="enumType" target="mammal">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="860" y="145" as="sourcePoint"/>
+                        <mxPoint x="550" y="400" as="targetPoint"/>
+                        <Array as="points">
+                            <mxPoint x="840" y="145"/>
+                            <mxPoint x="840" y="400"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="enumLabel" value="使用枚举" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=11;" vertex="1" parent="1">
+                    <mxGeometry x="700" y="270" width="60" height="20" as="geometry"/>
+                </mxCell>
+
+                <!-- ==================== 主程序类 ==================== -->
+                <mxCell id="mainClass" value="&lt;b&gt;主程序&lt;/b&gt;&#xa;───────────&#xa;+ main(): void" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=center;fontSize=11;fontStyle=1" vertex="1" parent="1">
+                    <mxGeometry x="620" y="760" width="140" height="70" as="geometry"/>
+                </mxCell>
+
+                <!-- 主程序依赖所有类 -->
+                <mxCell id="mainToMonkey" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;dashed=1;" edge="1" parent="1" source="mainClass" target="monkey">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="620" y="790" as="sourcePoint"/>
+                        <mxPoint x="280" y="680" as="targetPoint"/>
+                        <Array as="points">
+                            <mxPoint x="600" y="790"/>
+                            <mxPoint x="600" y="680"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+
+                <mxCell id="mainToDuck" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;dashed=1;" edge="1" parent="1" source="mainClass" target="duck">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="690" y="760" as="sourcePoint"/>
+                        <mxPoint x="550" y="710" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+
+                <mxCell id="mainToBat" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;dashed=1;" edge="1" parent="1" source="mainClass" target="bat">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="690" y="800" as="sourcePoint"/>
+                        <mxPoint x="260" y="850" as="targetPoint"/>
+                        <Array as="points">
+                            <mxPoint x="690" y="850"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+
+                <mxCell id="mainToCage" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;dashed=1;" edge="1" parent="1" source="mainClass" target="cage">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="760" y="790" as="sourcePoint"/>
+                        <mxPoint x="860" y="640" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+
+                <!-- ==================== 图例 ==================== -->
+                <mxCell id="legend" value="图例说明" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+                    <mxGeometry x="60" y="920" width="900" height="130" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend1" value="🟨 黄色框 = 抽象类（斜体类名 + 斜体方法名 = 抽象方法）" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="legend">
+                    <mxGeometry y="26" width="900" height="24" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend2" value="🟦 蓝色框 = 具体类   🟩 绿色框 = 接口   🟥 红色框 = 枚举/异常   🟪 紫色框 = 泛型/内部类" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="legend">
+                    <mxGeometry y="50" width="900" height="24" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend3" value="🔗 实线空心三角箭头 = 继承（extends）   虚线空心三角箭头 = 实现（implements）   普通虚线 = 依赖/使用" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="legend">
+                    <mxGeometry y="74" width="900" height="24" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend4" value="⚠️ 受保护成员（#） = 只有自己和后代（子类）能访问，外人不能访问" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="legend">
+                    <mxGeometry y="98" width="900" height="32" as="geometry"/>
+                </mxCell>
+
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
