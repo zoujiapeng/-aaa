@@ -14,3 +14,5 @@ public class 测试 {
         System.out.println("hello world");
     }
 }
+
+git init
