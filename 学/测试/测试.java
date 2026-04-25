@@ -8,7 +8,7 @@ public interface 接口
 }
 类 a = new 类(){...}
 public class 主类 { main(){a.抽象();a.默认();接口.静态();}}
-//合并后的保守治疗抱了回来的
+//合并后的保守治疗抱了回来的.
 public class 测试 {
     public static void main(String[] args) {
         System.out.println("hello world");
