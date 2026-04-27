@@ -1,4 +1,4 @@
-public class 方法 {
+public class 方法 {//刮胡刀刮胡刀好多好多的话
     public static void main(String[] 参数) {
         // 调用无参数方法
         打招呼();
